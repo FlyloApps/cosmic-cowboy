@@ -1,4 +1,4 @@
-/* Colors, type and radii come from the Space Cowboy design system. Dark theme only. */
+/* Colors, type and radii come from the Cosmic Cowboy design system. Dark theme only. */
 :root {
   color-scheme: dark;
   --night-deep: #110c0e;
@@ -111,6 +111,7 @@ a:hover {
 }
 
 .mark {
+  white-space: nowrap;
   font: 400 25px/32px var(--display);
   letter-spacing: -0.02em;
   color: var(--bone);
@@ -252,7 +253,7 @@ a:hover {
   top: 32%;
 }
 h1 {
-  font: 400 min(10.4vw, 28svh, 182px) / 0.98 var(--display);
+  font: 400 min(9.5vw, 28svh, 166px) / 0.98 var(--display);
   letter-spacing: -0.025em;
 }
 h1 span {
@@ -802,11 +803,8 @@ dd {
   }
 }
 
-@media (max-width: 860px) {
-  body {
-    font-size: 17px;
-    line-height: 27px;
-  }
+/* The links turn into a menu before they would crowd the logo. */
+@media (max-width: 1020px) {
   .bar {
     padding-block: 12px;
     flex-wrap: wrap;
@@ -838,6 +836,16 @@ dd {
     min-height: 100svh;
     align-content: flex-start;
     transition: none;
+  }
+  .bar .mark {
+    font-size: min(25px, 6vw);
+  }
+}
+
+@media (max-width: 860px) {
+  body {
+    font-size: 17px;
+    line-height: 27px;
   }
   .hero {
     padding-bottom: 32px;

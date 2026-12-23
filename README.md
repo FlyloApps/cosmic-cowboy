@@ -1,4 +1,4 @@
-# Space Cowboy
+# Cosmic Cowboy
 
 The website for my apps. IOSpec is for sale, the rest are free. Built with Astro.
 
