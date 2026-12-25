@@ -1,17 +1,24 @@
 ---
 // The top of every page: the logo and a link to each app.
+// On a phone the links fold into the Apps button. The button opens them with the browser's
+// own popover, so there is no script to run.
 import { apps } from '../data/apps'
 import Mark from './Mark.astro'
 
 const here = Astro.url.pathname.replace(/\/$/, '')
+// The home page already says the name in huge letters, so there the bar shows only the hat.
+const home = here === ''
 ---
 
 <header class="top">
-  <a class="brand" href="/">
+  <a class:list={['brand', home && 'hat-only']} href="/">
     <Mark />
-    Cosmic Cowboy
+    <span>Cosmic Cowboy</span>
   </a>
-  <nav aria-label="Apps">
+  <button class="menu-btn" type="button" popovertarget="apps">
+    Apps
+  </button>
+  <nav id="apps" popover aria-label="Apps">
     {apps.map((app) => (
       <a href={`/${app.slug}/`} aria-current={here === `/${app.slug}` ? 'page' : undefined}>
         {app.name}

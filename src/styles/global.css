@@ -11,8 +11,7 @@
   --rose: #c22a52;
   --plum: #5c1c6b;
   --teal: #2bb5a3;
-  --display: 'Caprasimo', 'Cooper Black', Georgia, serif;
-  --text: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif;
+  /* The two fonts, --display and --text, are set up in astro.config.mjs. */
   --gutter: max(20px, 5.5vw, (100vw - 1500px) / 2);
   color-scheme: light;
 }
@@ -130,6 +129,11 @@ a {
   translate: 5px 5px;
   box-shadow: none;
 }
+/* The focus ring is drawn outside the button, on the band, so it takes the band's text
+   color. The button's own text color can match the band, and then the ring disappears. */
+.btn:focus-visible {
+  outline-color: var(--on, var(--cream));
+}
 
 /* The logo: a planet in a cowboy hat. */
 .brand {
@@ -178,6 +182,32 @@ a {
   flex-wrap: wrap;
   gap: 4px 26px;
 }
+/* The top links are a popover, so on a phone they can fold into the Apps button with no
+   JavaScript. On a wide screen they just sit in the bar, so the browser's popover styling
+   (centered, boxed, hidden until opened) is switched off here. */
+.top nav {
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
+}
+.menu-btn {
+  display: none;
+}
+/* The home page already says the name in huge letters, so its top bar shows only the hat.
+   The words stay for screen readers. */
+.hat-only span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .top nav a,
 .foot nav a {
   padding: 8px 0;
@@ -195,8 +225,9 @@ a {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: max(660px, 94svh);
-  padding: 132px var(--gutter) 0;
+  /* Short enough that the first app shows under it on a normal screen. */
+  min-height: max(580px, 76svh);
+  padding: 100px var(--gutter) 0;
   overflow: clip;
   color: var(--cream);
   background: linear-gradient(
@@ -224,7 +255,7 @@ a {
   position: absolute;
   right: max(4vw, (100vw - 1500px) / 2);
   bottom: 9%;
-  width: min(42vw, 62svh, 620px);
+  width: min(42vw, 50svh, 620px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #ffd35c;
@@ -245,23 +276,28 @@ a {
 .land {
   position: absolute;
   inset: auto 0 -1px;
+  z-index: 1;
   width: 100%;
   height: 34%;
   min-height: 200px;
 }
+/* The words sit above the mesas, and the margin keeps the button clear of the mesa under
+   it. That mesa is 8.5% of the page width tall, and never less than 91px. */
 .pitch {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 780px;
+  margin-bottom: calc(max(8.5vw, 91px) + 20px);
 }
+/* The headline also shrinks on a short window, so the sunset stays short. */
 .hero h1 {
   max-width: 5.2em;
-  font: 400 clamp(64px, 12.4vw, 200px) / 0.86 var(--display);
+  font: 400 clamp(64px, min(12.4vw, 16svh), 200px) / 0.86 var(--display);
   letter-spacing: -0.01em;
   text-shadow: 0.045em 0.045em 0 var(--rose);
 }
 .pitch p {
-  margin: 30px 0 26px;
+  margin: 22px 0;
   max-width: 19em;
   font-size: 21px;
   line-height: 31px;
@@ -293,6 +329,10 @@ a {
 /* Leaves room for the top bar when a band is the first thing on the page. */
 .band.first {
   padding-top: clamp(150px, 15vw, 210px);
+}
+/* The first band on the home page starts higher, so more of it shows under the sunset. */
+.hero + .band {
+  padding-top: clamp(56px, 5.5vw, 96px);
 }
 .tag {
   display: inline-block;
@@ -416,6 +456,10 @@ a {
 }
 .band a.shot:hover {
   rotate: 0deg;
+}
+/* On an app page people want to read the screenshot, so it hangs straight. */
+.band.first .shot {
+  rotate: none;
 }
 
 /* Flat planets, one per app, half off the edge of its band. */
@@ -627,31 +671,77 @@ a {
     font-size: 17px;
     line-height: 27px;
   }
+
+  /* The top bar: the links fold into an Apps button. It opens them as a popover, which the
+     browser closes again on a tap outside or the Escape key. */
+  .top {
+    gap: 6px 12px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: 700 16px/20px var(--text);
+    cursor: pointer;
+  }
+  .top nav {
+    display: none;
+  }
+  .top nav:popover-open {
+    position: fixed;
+    inset: 78px var(--gutter) auto auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 220px;
+    padding: 10px 24px;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .top nav a {
+    padding: 12px 0;
+    font-size: 19px;
+  }
+
+  /* The sunset: the sun drops into the page flow under the words, level with the button.
+     That way it can never end up behind the sentence, whatever the screen size. */
   .hero {
-    padding-top: 150px;
-    min-height: max(700px, 94svh);
+    min-height: 0;
+    padding-top: 104px;
   }
   .hero h1 {
     font-size: min(20vw, 120px);
   }
-  .sun {
-    width: min(74vw, 46svh);
-    right: 6vw;
+  .pitch {
+    margin-bottom: 0;
   }
+  .sun {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: 1;
+    align-self: flex-end;
+    width: min(50vw, 300px);
+    margin: -58px -4vw 10px 0;
+  }
+
   .band,
   .get {
     grid-template-columns: minmax(0, 1fr);
   }
   .band.first {
-    padding-top: 190px;
-  }
-  /* On a phone this planet would sit right behind the tag, so it shrinks to a small moon
-     beside the app's name. */
-  .first .p-moons {
-    left: auto;
-    right: 64px;
-    top: 214px;
-    width: 60px;
+    padding-top: 124px;
   }
   .band.flip .shot,
   .band .shot.wide {
@@ -663,9 +753,17 @@ a {
   .shot.tall {
     justify-self: start;
   }
-  /* Stacked, a planet ends up behind the words, so it steps back. */
-  .planet {
-    opacity: 0.55;
+  /* Stacked, this planet would sit right behind the tag. It moves to the far corner, and
+     on an app page it shrinks to a small moon level with the tag. */
+  .p-moons {
+    left: auto;
+    right: 64px;
+    top: -30px;
+    width: 110px;
+  }
+  .first .p-moons {
+    top: 98px;
+    width: 64px;
   }
   .ticket span {
     max-width: 9em;
@@ -674,13 +772,33 @@ a {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
+  /* The next stop's planet goes up in the corner, above the name, so a long name on a
+     narrow phone can never run into it. */
   .next .planet {
-    right: -80px;
-    width: 150px;
+    inset: -34px -44px auto auto;
+    width: 130px;
+    translate: none;
   }
   .next .p-moons {
-    right: 44px;
+    inset: -24px 52px auto auto;
     width: 90px;
+  }
+}
+/* On a phone there is no room for the sun beside the button, so it starts a little lower. */
+@media (max-width: 430px) {
+  .sun {
+    margin-top: -22px;
+  }
+}
+/* On the narrowest phones the name beside the hat would push the Apps button off the row. */
+@media (max-width: 349px) {
+  .top .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {

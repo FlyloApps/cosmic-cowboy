@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import Mark from '../components/Mark.astro'
 import Nav from '../components/Nav.astro'
 import { apps, type Paint } from '../data/apps'
@@ -22,12 +23,9 @@ const { title, description, paint } = Astro.props
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1d1145" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap"
-    />
+    <!-- The fonts are set up in astro.config.mjs and served from this site. -->
+    <Font cssVariable="--display" preload />
+    <Font cssVariable="--text" preload />
   </head>
   <body class={paint && `paint-${paint}`}>
     <a class="skip" href="#main">

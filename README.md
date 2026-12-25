@@ -13,6 +13,7 @@ src/components/Mark.astro     the logo, a planet in a cowboy hat
 src/components/Sunset.astro   the sunset on the home page and the 404 page
 src/components/Shot.astro     a screenshot in its frame
 src/styles/global.css         colors, type, layout, planets
+astro.config.mjs              the two fonts
 ```
 
 ## Work on it
@@ -66,11 +67,17 @@ An app page puts its paint on `<body>`. That is how the top bar knows whether to
 
 ## Rules worth knowing
 
-- Nothing blends. Gradients have hard stops, shadows are flat blocks, and nothing glows or blurs.
+- Nothing blends. Gradients have hard stops, shadows are flat blocks, and nothing glows or blurs. Planets are solid at every size.
 - Colors come from the eight at the top of `global.css`. The in-between shades are only for the sunset sky and the planets.
 - A price sits on a ticket stub, and only an app that costs money gets one. Its tag is filled in dark. Free apps get an outline tag.
 - Headlines use Caprasimo, which has one weight. To make one stronger, make it bigger.
-- At the top of an app page, a planet has to stay clear of the logo and the links. The `.first` rules in `global.css` move the two that would not.
+- The fonts are listed in `astro.config.mjs`. Astro downloads them when it builds and serves them from the site, so a page never calls Google. The first build on a new machine needs the internet.
+- The sunset stops about three quarters of the way down the screen, so the first app shows under it. If you add words to it, check that is still true.
+- A planet or the sun must never sit behind words, at any screen size. Several rules in `global.css` move them out of the way, mostly on phones.
+- Screenshots are tilted on the home page and straight on an app page, where people want to read them.
+- A button's focus ring takes the band's text color (`--on`), because the button's own color can match the band and vanish.
+- The home page top bar shows only the hat, since the headline already says the name.
+- On a phone the top links fold into an Apps button. It uses the browser's popover, so the site still ships no JavaScript.
+- The little motion there is (buttons, the screenshot tilt, an app's name sliding between pages) is CSS, and it stops when the system asks for reduced motion.
 - The sunset and the planets are decoration, so they are hidden from screen readers. So is the screenshot on the home page, because the link beside it goes to the same place.
-- The site ships no JavaScript. The little motion it has (buttons, the screenshot tilt, an app's name sliding between pages) is CSS, and it stops when the system asks for reduced motion.
 - IOSpec's price is in `apps.ts`. If it changes in the IOSpec site's `site.ts`, change it here too.
