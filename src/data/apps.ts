@@ -7,16 +7,11 @@ import musimo from '../assets/musimo.webp'
 
 type Link = { label: string; href: string }
 
-export type Planet = {
-  /** Which drawing to use. The list is in scripts/planets.js. */
-  kind: 'gas' | 'ember' | 'record' | 'layers' | 'moon' | 'moons'
-  /** Lean, in radians. */
-  tilt: number
-  /** How fast it turns. */
-  rate: number
-  /** Picks the surface pattern, so a planet looks the same on every page. */
-  seed: number
-}
+/** The color of an app's band. Each one is a `.paint-` rule in styles/global.css. */
+export type Paint = 'orange' | 'plum' | 'teal' | 'rose'
+
+/** Which planet drawing sits behind an app. Each one is a `.p-` rule in styles/global.css. */
+export type Planet = 'ember' | 'record' | 'layers' | 'moons'
 
 export type App = {
   slug: string
@@ -29,6 +24,7 @@ export type App = {
   get: Link
   more?: Link
   shot: { src: ImageMetadata; alt: string }
+  paint: Paint
   planet: Planet
   features: { title: string; text: string }[]
   facts: { label: string; value: string }[]
@@ -49,7 +45,8 @@ export const apps: App[] = [
       src: iospec,
       alt: "IOSpec's panel listing the AI models loaded on a Mac and how much memory each one uses",
     },
-    planet: { kind: 'ember', tilt: 0.3, rate: 0.03, seed: 8.7 },
+    paint: 'orange',
+    planet: 'ember',
     features: [
       {
         title: 'Will it fit?',
@@ -85,7 +82,8 @@ export const apps: App[] = [
       src: musimo,
       alt: 'Musimo playing a track, with album art on the left and the queue on the right',
     },
-    planet: { kind: 'record', tilt: 0.24, rate: 0.22, seed: 12.4 },
+    paint: 'plum',
+    planet: 'record',
     features: [
       {
         title: 'Plays your whole collection',
@@ -121,7 +119,8 @@ export const apps: App[] = [
       href: 'https://github.com/LeahyCC/desk-notes/releases/latest',
     },
     shot: { src: desknotes, alt: 'Six see-through sticky notes on a Windows desktop' },
-    planet: { kind: 'layers', tilt: 0, rate: 0, seed: 16.1 },
+    paint: 'teal',
+    planet: 'layers',
     features: [
       {
         title: 'Five layers',
@@ -155,7 +154,8 @@ export const apps: App[] = [
     get: { label: 'Visit kungfu-kanban.com', href: 'https://kungfu-kanban.com' },
     more: { label: 'See the code', href: 'https://github.com/LeahyCC/kungfu-kanban' },
     shot: { src: kungfu, alt: 'Kungfu Kanban board with five columns of agent cards' },
-    planet: { kind: 'moons', tilt: -0.3, rate: 0.04, seed: 19.8 },
+    paint: 'rose',
+    planet: 'moons',
     features: [
       {
         title: 'Your session stays small',

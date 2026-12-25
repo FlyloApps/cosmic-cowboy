@@ -1,7 +1,6 @@
 ---
-import Camp from '../components/Camp.astro'
-import Rail from '../components/Rail.astro'
-import World from '../components/World.astro'
+import Shot from '../components/Shot.astro'
+import Sunset from '../components/Sunset.astro'
 import { apps } from '../data/apps'
 import Page from '../layouts/Page.astro'
 ---
@@ -10,76 +9,48 @@ import Page from '../layouts/Page.astro'
   title="Cosmic Cowboy: apps for Mac, Windows and the browser"
   description="Useful apps for Mac, Windows and your browser. IOSpec is for sale. Musimo, DeskNotes and Kungfu Kanban are free."
 >
-  <Rail />
-  <section class="hero" id="top">
-    <World place="w-giant" kind="gas" tilt={0.42} rate={0.022} seed={1.3} />
-    <World place="w-moon" kind="moon" tilt={0.2} rate={0.05} seed={5} drift={0.3} />
-    <h1>
-      <span>
-        <b>Cosmic</b>
-      </span>{' '}
-      <span>
-        <b>Cowboy</b>
-      </span>
-    </h1>
-    <div class="under">
-      <p data-calm>
-        Useful apps for Mac, Windows and your browser. One is for sale. The rest are free.
-      </p>
-      <a class="btn go" href="#iospec">
-        See the apps
-      </a>
-    </div>
-  </section>
+  <Sunset>
+    <h1>Cosmic Cowboy</h1>
+    <p>Useful apps for Mac, Windows and your browser. One is for sale. The rest are free.</p>
+    <a class="btn" href={`#${apps[0].slug}`}>
+      See the apps
+    </a>
+  </Sunset>
 
-  {apps.map((app) => (
-    <section class:list={['stop', `at-${app.slug}`]} id={app.slug}>
-      <World place="w-stop" {...app.planet} />
+  {apps.map((app, i) => (
+    <section class:list={['band', `paint-${app.paint}`, i % 2 === 1 && 'flip']} id={app.slug}>
+      <i class:list={['planet', `p-${app.planet}`]} aria-hidden="true" />
       <div class="words">
+        <p class:list={['tag', app.price && 'paid']}>{app.price ? 'For sale' : 'Free'}</p>
         <h2 style={`view-transition-name: ${app.slug}`}>{app.name}</h2>
-        <p class="lead" data-calm>
-          {app.lead}
-        </p>
-        <p class="body" data-calm>
-          {app.body}
-        </p>
+        <p class="lead">{app.lead}</p>
+        <p class="body">{app.body}</p>
         {app.price && (
-          <p class="price" data-calm>
-            {app.price.amount} <span>{app.price.terms}</span>
+          <p class="ticket">
+            <b>{app.price.amount}</b>
+            <span>{app.price.terms}</span>
           </p>
         )}
         <div class="acts">
           {app.price ? (
             <>
-              <a class="btn buy" href={app.get.href}>
+              <a class="btn" href={app.get.href}>
                 {app.get.label}
               </a>
               <a href={`/${app.slug}/`}>More about {app.name}</a>
             </>
           ) : (
             <>
-              <a class="btn go" href={`/${app.slug}/`}>
+              <a class="btn" href={`/${app.slug}/`}>
                 Explore {app.name}
               </a>
               <a href={app.get.href}>{app.get.label}</a>
             </>
           )}
         </div>
-        <p class="cap" data-calm>
-          {app.note}
-        </p>
+        <p class="note">{app.note}</p>
       </div>
-      <a class="shot" href={`/${app.slug}/`} tabindex="-1" aria-hidden="true">
-        <img
-          src={app.shot.src.src}
-          width={app.shot.src.width}
-          height={app.shot.src.height}
-          alt=""
-          loading="lazy"
-        />
-      </a>
+      <Shot app={app} link />
     </section>
   ))}
-
-  <Camp />
 </Page>

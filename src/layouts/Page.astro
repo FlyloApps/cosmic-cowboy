@@ -1,10 +1,16 @@
 ---
+import Mark from '../components/Mark.astro'
 import Nav from '../components/Nav.astro'
-import { apps } from '../data/apps'
+import { apps, type Paint } from '../data/apps'
 import '../styles/global.css'
 
-type Props = { title: string; description: string }
-const { title, description } = Astro.props
+type Props = {
+  title: string
+  description: string
+  /** An app page is painted in its app's color. The top bar picks its text color from it. */
+  paint?: Paint
+}
+const { title, description, paint } = Astro.props
 ---
 
 <!doctype html>
@@ -14,36 +20,34 @@ const { title, description } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#110c0e" />
+    <meta name="theme-color" content="#1d1145" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Stint+Ultra+Expanded&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap"
     />
   </head>
-  <body>
+  <body class={paint && `paint-${paint}`}>
     <a class="skip" href="#main">
       Skip to the page
     </a>
-    <!-- All of space is drawn here by scripts/planets.js. -->
-    <canvas id="space" aria-hidden="true"></canvas>
     <Nav />
     <main id="main">
       <slot />
     </main>
-    <footer class="links">
-      <a class="mark" href="/">
+    <footer class="foot">
+      <a class="brand" href="/">
+        <Mark />
         Cosmic Cowboy
       </a>
-      {apps.map((app) => (
-        <a href={`/${app.slug}/`}>{app.name}</a>
-      ))}
-      <p class="cap">© 2026 Cosmic Cowboy</p>
+      <nav aria-label="Apps, again">
+        {apps.map((app) => (
+          <a href={`/${app.slug}/`}>{app.name}</a>
+        ))}
+      </nav>
+      <p>© 2026 Cosmic Cowboy</p>
     </footer>
-    <script>
-      import '../scripts/main.js'
-    </script>
   </body>
 </html>

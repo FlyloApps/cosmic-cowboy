@@ -1,0 +1,52 @@
+---
+// The big sunset that opens the home page and the 404 page: a striped sky, a striped sun
+// and mesas along the bottom. Whatever is put inside it sits on top, at the left.
+
+// A few stars for the top of the sky. x and y are percentages of the sky, r is the size in pixels.
+const stars = [
+  [4, 12, 2],
+  [11, 31, 1.5],
+  [19, 7, 1.5],
+  [27, 22, 2.5],
+  [34, 9, 1.5],
+  [41, 30, 2],
+  [47, 14, 1.5],
+  [55, 5, 2],
+  [61, 26, 1.5],
+  [68, 11, 2.5],
+  [74, 33, 1.5],
+  [81, 6, 1.5],
+  [86, 21, 2],
+  [93, 13, 1.5],
+  [97, 36, 2],
+  [15, 44, 1.5],
+  [38, 47, 1.5],
+  [90, 46, 1.5],
+]
+---
+
+<section class="hero">
+  <div class="sky" aria-hidden="true">
+    {stars.map(([x, y, r]) => (
+      <i style={`left:${x}%;top:${y}%;width:${r * 2}px;height:${r * 2}px`} />
+    ))}
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="land" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path
+      fill="#7a2060"
+      d="M0 300V226L120 220L150 170L162 164H300L312 172L338 222L560 230L760 226L790 176L800 172H900L910 178L934 226L1240 232L1600 220V300Z"
+    ></path>
+    <path
+      fill="#24123a"
+      d="M0 300V252L180 246L330 240L470 236L508 196L520 190H632L644 198L672 238L820 244L960 240L1010 232L1024 160L1034 154H1058L1066 162L1082 230L1150 226L1176 100L1192 90H1410L1424 100L1456 224L1600 236V300Z"
+    ></path>
+    <g fill="none" stroke="#24123a" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="13" d="M250 250V186M250 226H232V206M250 216H267V198"></path>
+      <path stroke-width="9" d="M884 246V204M884 230H872V216"></path>
+    </g>
+  </svg>
+  <div class="pitch">
+    <slot />
+  </div>
+</section>

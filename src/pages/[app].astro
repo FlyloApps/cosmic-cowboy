@@ -1,82 +1,68 @@
 ---
 // One page for each app in data/apps.ts.
-import World from '../components/World.astro'
+import Shot from '../components/Shot.astro'
 import { apps } from '../data/apps'
 import Page from '../layouts/Page.astro'
 
 export function getStaticPaths() {
   return apps.map((app, i) => ({
     params: { app: app.slug },
-    props: { app, next: apps[(i + 1) % apps.length] },
+    // flip matches the home page, so an app's band looks the same in both places.
+    props: { app, next: apps[(i + 1) % apps.length], flip: i % 2 === 1 },
   }))
 }
 
-const { app, next } = Astro.props
-const buy = app.price ? 'btn buy' : 'btn go'
+const { app, next, flip } = Astro.props
 ---
 
-<Page title={`${app.name}: ${app.lead}`} description={app.body}>
-  <section class:list={['hero', 'app-hero', `on-${app.slug}`]}>
-    <World place="w-app" {...app.planet} />
-    <h1 style={`view-transition-name: ${app.slug}`}>{app.name}</h1>
-    <div class="under">
-      <p class="lead" data-calm>
-        {app.lead}
-      </p>
+<Page title={`${app.name}: ${app.lead}`} description={app.body} paint={app.paint}>
+  <section class:list={['band', 'first', flip && 'flip']}>
+    <i class:list={['planet', `p-${app.planet}`]} aria-hidden="true"></i>
+    <div class="words">
+      <p class:list={['tag', app.price && 'paid']}>{app.price ? 'For sale' : 'Free'}</p>
+      <h1 style={`view-transition-name: ${app.slug}`}>{app.name}</h1>
+      <p class="lead">{app.lead}</p>
       <div class="acts">
-        <a class={buy} href={app.get.href}>
+        <a class="btn" href={app.get.href}>
           {app.get.label}
         </a>
         {app.more && <a href={app.more.href}>{app.more.label}</a>}
       </div>
     </div>
+    <Shot app={app} />
   </section>
 
-  <section class:list={['show', `show-${app.slug}`]}>
-    <img
-      class="shot"
-      src={app.shot.src.src}
-      width={app.shot.src.width}
-      height={app.shot.src.height}
-      alt={app.shot.alt}
-    />
-    <p class="big" data-calm>
-      {app.body}
-    </p>
-  </section>
-
-  <section class="features">
+  <section class="does">
+    <p class="big">{app.body}</p>
     <h2>What it does</h2>
-    <dl>
+    <ul class="feats">
       {app.features.map((feature) => (
-        <div data-calm>
-          <dt>{feature.title}</dt>
-          <dd>{feature.text}</dd>
-        </div>
+        <li>
+          <h3>{feature.title}</h3>
+          <p>{feature.text}</p>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 
   <section class="get">
     <div>
-      {app.price ? (
-        <p class="price">
-          {app.price.amount} <span>{app.price.terms}</span>
+      <h2>{app.price ? 'What it costs' : "It's free"}</h2>
+      {app.price && (
+        <p class="ticket">
+          <b>{app.price.amount}</b>
+          <span>{app.price.terms}</span>
         </p>
-      ) : (
-        <h2>It's free</h2>
       )}
       <div class="acts">
-        <a class={buy} href={app.get.href}>
+        <a class="btn" href={app.get.href}>
           {app.get.label}
         </a>
         {app.more && <a href={app.more.href}>{app.more.label}</a>}
       </div>
-      <p class="cap" data-calm>
-        {app.note}
-      </p>
+      <p class="note">{app.note}</p>
     </div>
-    <dl data-calm>
+    <dl class="facts">
       {app.facts.map((fact) => (
         <div>
           <dt>{fact.label}</dt>
@@ -86,9 +72,9 @@ const buy = app.price ? 'btn buy' : 'btn go'
     </dl>
   </section>
 
-  <a class="next" href={`/${next.slug}/`}>
-    <World place="w-next" {...next.planet} drift={0.06} />
-    <span>Next stop</span>
+  <a class:list={['next', `paint-${next.paint}`]} href={`/${next.slug}/`}>
+    <i class:list={['planet', `p-${next.planet}`]} aria-hidden="true"></i>
+    <span class="tag">Next stop</span>
     <strong style={`view-transition-name: ${next.slug}`}>{next.name}</strong>
   </a>
 </Page>

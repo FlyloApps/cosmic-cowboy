@@ -1,24 +1,21 @@
 ---
+// The top of every page: the logo and a link to each app.
 import { apps } from '../data/apps'
+import Mark from './Mark.astro'
 
 const here = Astro.url.pathname.replace(/\/$/, '')
 ---
 
-<header class="bar">
-  <a class="mark" href="/">
+<header class="top">
+  <a class="brand" href="/">
+    <Mark />
     Cosmic Cowboy
   </a>
-  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">
-    Menu
-  </button>
-  <nav id="nav" aria-label="Main">
+  <nav aria-label="Apps">
     {apps.map((app) => (
       <a href={`/${app.slug}/`} aria-current={here === `/${app.slug}` ? 'page' : undefined}>
         {app.name}
       </a>
     ))}
-    <button id="motion" type="button">
-      Pause motion
-    </button>
   </nav>
 </header>

@@ -1,0 +1,27 @@
+---
+// An app's screenshot in its thick, crooked frame.
+// A tall or a very wide picture gets a class of its own, so global.css can give it a layout
+// that fits. That way a new app's screenshot lands well without new CSS.
+import type { App } from '../data/apps'
+
+type Props = {
+  app: App
+  /** On the home page the picture is a second, hidden link to the app's page. */
+  link?: boolean
+}
+const { app, link = false } = Astro.props
+const { src, alt } = app.shot
+
+const ratio = src.width / src.height
+const shape = ratio < 1 ? 'tall' : ratio > 2.8 ? 'wide' : undefined
+---
+
+{link ? (
+  <a class:list={['shot', shape]} href={`/${app.slug}/`} tabindex="-1" aria-hidden="true">
+    <img src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />
+  </a>
+) : (
+  <div class:list={['shot', shape]}>
+    <img src={src.src} width={src.width} height={src.height} alt={alt} />
+  </div>
+)}

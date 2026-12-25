@@ -3,15 +3,16 @@
 The website for my apps. IOSpec is for sale, the rest are free. Built with Astro.
 
 ```
-src/data/apps.ts         everything the site says about each app
-src/pages/index.astro    the home page
-src/pages/[app].astro    one page per app, made from apps.ts
-src/pages/404.astro      page not found
-src/layouts/Page.astro   what every page shares: nav, footer, fonts, the space canvas
-src/components/          nav, side rail, planet boxes, the campfire
-src/scripts/planets.js   draws space: planets, stars, star dust, shooting stars
-src/scripts/main.js      feeds planets.js each frame, runs the menu, fire and side rail
-src/styles/global.css    colors, type, layout
+src/data/apps.ts              everything the site says about each app
+src/pages/index.astro         the home page
+src/pages/[app].astro         one page per app, made from apps.ts
+src/pages/404.astro           page not found
+src/layouts/Page.astro        what every page shares: top bar, footer, fonts
+src/components/Nav.astro      the top bar
+src/components/Mark.astro     the logo, a planet in a cowboy hat
+src/components/Sunset.astro   the sunset on the home page and the 404 page
+src/components/Shot.astro     a screenshot in its frame
+src/styles/global.css         colors, type, layout, planets
 ```
 
 ## Work on it
@@ -29,30 +30,47 @@ Save a file and the page updates by itself. Stop the server with Ctrl+C.
 
 ## Add or change an app
 
-Edit `src/data/apps.ts`. The nav, the home page, the side rail, the footer and the app's own page all read from it. A new app also needs a planet kind and its position rules (`.at-<slug>` and `.on-<slug>`) in `global.css`.
+Edit `src/data/apps.ts`. The top bar, the home page, the footer and the app's own page all read from it.
 
-## How the planets work
+A new app picks a `paint` (the color of its band) and a `planet` (the drawing behind it) from the ones already in `global.css`. For a new paint or planet, write a `.paint-<name>` or `.p-<name>` rule there and add the name to the type in `apps.ts`.
 
-`<World>` puts an empty box on the page. CSS sets where the box sits and how big it is, and `planets.js` draws a planet in it. To move a planet, change its `.w-` rule in `global.css`.
+You don't have to place the screenshot. `Shot.astro` looks at the picture's size: a tall one is kept narrow, and a very wide one gets a full row under the words.
 
-| Kind     | Used for        | Why                                                |
-| -------- | --------------- | -------------------------------------------------- |
-| `gas`    | top of the home | the big opening shot                               |
-| `ember`  | IOSpec          | it watches heat                                    |
-| `record` | Musimo          | the rings are record grooves, and they turn        |
-| `layers` | DeskNotes       | cut open to show the five layers a note can sit on |
-| `moons`  | Kungfu Kanban   | one planet, many moons, each on its own job        |
-| `moon`   | extra moons     |                                                    |
+## How the look works
 
-`tilt` leans it, `rate` is how fast it turns, `seed` picks its surface pattern, and `drift` is how much slower than the page it scrolls. The planet colors are near the top of the shader in `planets.js`. Text marked `data-calm` keeps stars and lines faint behind it.
+The look is a 70s sunset poster. Color is flat and every edge is hard.
+
+```
+home page                 app page
++------------------+      +------------------+
+| sunset           |      | the app's band   |
++------------------+      +------------------+
+| band: IOSpec     |      | what it does     |
+| band: Musimo     |      +------------------+
+| band: DeskNotes  |      | price and facts  |
+| band: Kungfu     |      +------------------+
++------------------+      | next stop        |
+                          +------------------+
+```
+
+A band is a strip across the page in one paint. The words go on one side, the screenshot on the other, and a planet hangs half off the edge. Bands swap sides as they go down the home page, and an app's own page opens with the same band.
+
+| App           | Paint    | Planet   | Why that planet                             |
+| ------------- | -------- | -------- | ------------------------------------------- |
+| IOSpec        | `orange` | `ember`  | it watches heat                             |
+| Musimo        | `plum`   | `record` | a vinyl record                              |
+| DeskNotes     | `teal`   | `layers` | rings, for the layers a note can sit on     |
+| Kungfu Kanban | `rose`   | `moons`  | one planet, many moons, each on its own job |
+
+An app page puts its paint on `<body>`. That is how the top bar knows whether to use dark or light text.
 
 ## Rules worth knowing
 
-- Orange (`--planet`) means money: prices and the buy button. Links and other buttons are blue (`--sky`). Artwork can use any color.
-- Headlines use Stint Ultra Expanded, which has one thin weight. To make one stronger, make it bigger. Prices use the reading font in bold so they don't look faint.
-- The page is dark only. Shading comes from lines, the way old prints do it, with no gradients or glows.
-- Planets stay dim. The words and screenshots come first.
-- Planets and the campfire are decoration, so they are hidden from screen readers.
-- Motion stops with the Pause motion button, and starts paused if the system asks for reduced motion. New animation has to respect both.
-- On slow computers the planets drop to a lower resolution by themselves.
+- Nothing blends. Gradients have hard stops, shadows are flat blocks, and nothing glows or blurs.
+- Colors come from the eight at the top of `global.css`. The in-between shades are only for the sunset sky and the planets.
+- A price sits on a ticket stub, and only an app that costs money gets one. Its tag is filled in dark. Free apps get an outline tag.
+- Headlines use Caprasimo, which has one weight. To make one stronger, make it bigger.
+- At the top of an app page, a planet has to stay clear of the logo and the links. The `.first` rules in `global.css` move the two that would not.
+- The sunset and the planets are decoration, so they are hidden from screen readers. So is the screenshot on the home page, because the link beside it goes to the same place.
+- The site ships no JavaScript. The little motion it has (buttons, the screenshot tilt, an app's name sliding between pages) is CSS, and it stops when the system asks for reduced motion.
 - IOSpec's price is in `apps.ts`. If it changes in the IOSpec site's `site.ts`, change it here too.

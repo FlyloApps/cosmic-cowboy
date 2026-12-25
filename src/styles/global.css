@@ -1,845 +1,625 @@
-/* Colors, type and radii come from the Cosmic Cowboy design system. Dark theme only. */
+/* Sundown: a 70s sunset poster. Flat color, fat type, hard edges.
+   The home page is one big sunset, then a band of flat color for each app.
+   Nothing blends. Every gradient here has hard stops, the way a screen print lays down
+   one ink at a time. No glow, no blur, no soft shadow. */
 :root {
-  color-scheme: dark;
-  --night-deep: #110c0e;
-  --night-raised: #2f2429;
-  --line: #8f7a80;
-  --bone: #f7ede2;
-  --dust: #c4b3ae;
-  --planet: #f0905a; /* money only, outside artwork */
-  --sky: #a6d3e8; /* links and exploring */
-  --display: 'Stint Ultra Expanded', 'Rockwell', Georgia, serif;
+  --ink: #24123a;
+  --night: #1d1145;
+  --cream: #fff3dc;
+  --gold: #ffb238;
+  --orange: #ff7a2f;
+  --rose: #c22a52;
+  --plum: #5c1c6b;
+  --teal: #2bb5a3;
+  --display: 'Caprasimo', 'Cooper Black', Georgia, serif;
   --text: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif;
-  --gutter: max(20px, 5.5vw, (100vw - 1560px) / 2);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: max(20px, 5.5vw, (100vw - 1500px) / 2);
+  color-scheme: light;
 }
+
 * {
   box-sizing: border-box;
   min-width: 0;
 }
 html {
   scroll-behavior: smooth;
-  background: var(--night-deep);
+  background: var(--night);
 }
 body {
   margin: 0;
-  color: var(--bone);
+  color: var(--ink);
+  background: var(--cream);
   font: 400 18px/28px var(--text);
   overflow-x: clip;
 }
-img,
-svg {
-  max-width: 100%;
-}
 h1,
 h2,
-p {
+h3,
+p,
+ul,
+dl,
+dd {
   margin: 0;
 }
+ul {
+  padding: 0;
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 a {
-  color: var(--sky);
+  color: inherit;
+  font-weight: 650;
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
-  font-weight: 650;
-}
-a:hover {
-  color: var(--bone);
 }
 :focus-visible {
-  outline: 3px solid var(--sky);
+  outline: 3px solid currentColor;
   outline-offset: 4px;
   border-radius: 6px;
 }
-
-#space {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-}
-.world {
-  position: absolute;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  pointer-events: none;
-}
-
 .skip {
   position: fixed;
   left: 16px;
   top: -80px;
   z-index: 9;
-  background: var(--sky);
-  color: var(--night-deep);
-  padding: 12px 18px;
-  border-radius: 6px;
+  padding: 10px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
 }
 .skip:focus {
   top: 16px;
 }
+
+/* Paints. A band takes one, and so does a whole app page (the class goes on <body>).
+   --paint is the fill, --on is the text on it, --pop is the frame around a screenshot.
+   The --btn ones recolor the button where the default dark one would not show. */
+.paint-orange {
+  --paint: var(--orange);
+  --on: var(--ink);
+  --pop: var(--ink);
+  --mark-planet: var(--ink);
+}
+.paint-plum {
+  --paint: var(--plum);
+  --on: var(--cream);
+  --pop: var(--gold);
+  --edge: var(--night);
+  --btn: var(--cream);
+  --btn-text: var(--ink);
+}
+.paint-teal {
+  --paint: var(--teal);
+  --on: var(--ink);
+  --pop: var(--ink);
+}
+.paint-rose {
+  --paint: var(--rose);
+  --on: var(--cream);
+  --pop: var(--ink);
+  --btn: var(--cream);
+  --btn-text: var(--ink);
+}
+
+/* A button is a flat block with a flat shadow. It sinks into the shadow when pressed. */
 .btn {
   display: inline-block;
+  padding: 16px 28px;
+  border: 3px solid var(--edge, var(--ink));
   border-radius: 999px;
-  padding: 18px 32px;
-  font: 650 18px/20px var(--text);
-  color: var(--night-deep);
+  background: var(--btn, var(--ink));
+  color: var(--btn-text, var(--cream));
+  box-shadow: 5px 5px 0 var(--edge, var(--ink));
+  font: 700 18px/20px var(--text);
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color 0.2s,
-    transform 0.4s var(--ease);
+    translate 0.15s,
+    box-shadow 0.15s;
 }
 .btn:hover {
-  color: var(--night-deep);
-  transform: translateY(-3px);
+  translate: 2px 2px;
+  box-shadow: 3px 3px 0 var(--edge, var(--ink));
 }
 .btn:active {
-  transform: none;
-}
-.go {
-  background: var(--sky);
-}
-.go:hover {
-  background: var(--bone);
-}
-.buy {
-  background: var(--planet);
-}
-.buy:hover {
-  background: #ffab7a;
+  translate: 5px 5px;
+  box-shadow: none;
 }
 
-.mark {
-  white-space: nowrap;
-  font: 400 25px/32px var(--display);
-  letter-spacing: -0.02em;
-  color: var(--bone);
-  text-decoration: none;
-}
-.bar {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 4;
+/* The logo: a planet in a cowboy hat. */
+.brand {
   display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 24px/28px var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mark-art {
+  width: 46px;
+  flex: none;
+}
+.m-planet {
+  fill: var(--mark-planet, var(--gold));
+}
+.m-hat {
+  fill: var(--cream);
+}
+.m-band {
+  fill: var(--rose);
+}
+.m-line {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.28);
+  stroke-linecap: round;
+}
+
+/* The top bar lies over whatever opens the page, so it takes that page's text color. */
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 6px 28px;
   padding: 18px var(--gutter);
-  transition: background-color 0.3s;
+  color: var(--on, var(--cream));
 }
-.bar.solid {
-  background: var(--night-deep);
-}
-.bar nav {
+.top nav,
+.foot nav {
   display: flex;
-  align-items: center;
-  gap: 8px 30px;
+  flex-wrap: wrap;
+  gap: 4px 26px;
 }
-.bar nav a {
-  padding: 10px 0;
-  font-weight: 500;
-  color: var(--bone);
+.top nav a,
+.foot nav a {
+  padding: 8px 0;
+}
+.top nav a {
   text-decoration-color: transparent;
-  transition: text-decoration-color 0.2s;
 }
-.bar nav a:hover,
-.bar nav a[aria-current] {
-  text-decoration-color: var(--sky);
-}
-.bar button {
-  font: 650 16px/20px var(--text);
-  color: var(--bone);
-  background: var(--night-deep);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 12px 18px;
-  cursor: pointer;
-}
-.bar button:hover {
-  border-color: var(--sky);
-}
-#menu {
-  display: none;
+.top nav a:hover,
+.top nav a[aria-current] {
+  text-decoration-color: currentColor;
 }
 
-/* Side rail: the ship flies down it as you scroll. */
-.rail {
-  position: fixed;
-  z-index: 3;
-  right: calc(var(--gutter) / 2 - 22px);
-  top: 50%;
-  translate: 0 -50%;
-  display: none;
-}
-.rail::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 22px;
-  bottom: 22px;
-  border-left: 1px solid rgb(196 179 174 / 0.3);
-}
-.rail a {
-  position: relative;
-  display: block;
-  width: 44px;
-  height: 44px;
-  margin: 6px 0;
-}
-.rail a::before {
-  content: '';
-  position: absolute;
-  inset: 19px;
-  border-radius: 50%;
-  background: var(--dust);
-  transition: transform 0.3s var(--ease);
-}
-.rail a:hover::before {
-  transform: scale(1.8);
-}
-.rail span {
-  position: absolute;
-  right: 48px;
-  top: 6px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background: var(--night-raised);
-  color: var(--bone);
-  font-size: 16px;
-  line-height: 20px;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateX(8px);
-  transition:
-    opacity 0.2s,
-    transform 0.3s var(--ease);
-  pointer-events: none;
-}
-.rail a:hover span,
-.rail a:focus-visible span {
-  opacity: 1;
-  transform: none;
-}
-.ship {
-  position: absolute;
-  left: 10px;
-  top: -20px;
-  width: 24px;
-  height: 40px;
-  pointer-events: none;
-}
-.burn {
-  transform-origin: 12px 11px;
-  animation: burn 0.3s steps(2) infinite;
-}
-
-/* Hero */
+/* The sunset. The sky is stacked bands of flat color. */
 .hero {
   position: relative;
-  min-height: max(100svh, 620px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 120px var(--gutter) clamp(28px, 6svh, 64px);
+  min-height: max(660px, 94svh);
+  padding: 132px var(--gutter) 0;
+  overflow: clip;
+  color: var(--cream);
+  background: linear-gradient(
+    #1d1145 0 18%,
+    #35185c 18% 34%,
+    #5c1c6b 34% 48%,
+    #8f2468 48% 60%,
+    #c93a57 60% 70%,
+    #f0603c 70% 79%,
+    #ff8f33 79% 87%,
+    #ffb238 87%
+  );
 }
-.w-giant {
-  width: min(74vw, 96svh);
-  left: 69%;
-  top: 45%;
+.sky {
+  position: absolute;
+  inset: 0 0 45%;
 }
-.w-moon {
-  width: clamp(44px, 5vw, 84px);
-  left: 24%;
-  top: 32%;
+.sky i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--cream);
 }
-h1 {
-  font: 400 min(9.5vw, 28svh, 166px) / 0.98 var(--display);
-  letter-spacing: -0.025em;
+/* The sun is cut into stripes that get thinner toward the ground. */
+.sun {
+  position: absolute;
+  right: max(4vw, (100vw - 1500px) / 2);
+  bottom: 9%;
+  width: min(42vw, 62svh, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd35c;
+  mask: linear-gradient(
+    #000 0 52%,
+    #0000 52% 54.5%,
+    #000 54.5% 62%,
+    #0000 62% 65.5%,
+    #000 65.5% 72%,
+    #0000 72% 76.5%,
+    #000 76.5% 82%,
+    #0000 82% 87.5%,
+    #000 87.5% 91%,
+    #0000 91% 97%,
+    #000 97%
+  );
 }
-h1 span {
-  display: inline-block;
-  overflow: hidden;
-  padding: 0.04em 0.04em 0.24em;
-  margin: 0 -0.04em -0.2em;
+.land {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 34%;
+  min-height: 200px;
 }
-h1 b {
-  display: inline-block;
-  font-weight: inherit;
-  animation: rise 1.4s var(--ease) both 0.15s;
+.pitch {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
 }
-h1 span + span b {
-  animation-delay: 0.3s;
+.hero h1 {
+  max-width: 5.2em;
+  font: 400 clamp(64px, 12.4vw, 200px) / 0.86 var(--display);
+  letter-spacing: -0.01em;
+  text-shadow: 0.045em 0.045em 0 var(--rose);
 }
-.under {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 48px;
-  margin-top: 18px;
-  animation: fade 1.2s both 0.8s;
-}
-.under p {
+.pitch p {
+  margin: 30px 0 26px;
+  max-width: 19em;
   font-size: 21px;
   line-height: 31px;
-  max-width: 25em;
+  font-weight: 500;
+}
+.pitch .btn {
+  --btn: var(--gold);
+  --btn-text: var(--ink);
 }
 
-/* Planets may hang off the sides without making the page scroll sideways. */
-.hero,
-.stop,
-.camp-stop {
-  overflow-x: clip;
-}
-
-/* App stops on the home page */
-.stop {
+/* A band: words on one side, the screenshot on the other, a planet half off the edge.
+   The home page has one for each app, and each app page opens with its own. */
+.band {
   position: relative;
   display: grid;
-  align-content: center;
-  min-height: 116svh;
-  padding: 14svh var(--gutter);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px 6vw;
+  align-items: center;
+  padding: clamp(72px, 9vw, 150px) var(--gutter);
+  overflow: clip;
+  background: var(--paint);
+  color: var(--on);
 }
-.stop h2 {
-  font: 400 clamp(50px, min(9vw, 17svh), 152px) / 0.98 var(--display);
-  letter-spacing: -0.025em;
-  width: fit-content;
+.band > :not(.planet),
+.next > :not(.planet) {
+  position: relative;
+  z-index: 1;
+}
+/* Leaves room for the top bar when a band is the first thing on the page. */
+.band.first {
+  padding-top: clamp(150px, 15vw, 210px);
+}
+.tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 14px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font: 700 14px/20px var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* The one that costs money is filled in, so it stands out from the free ones. */
+.tag.paid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--gold);
+}
+.band h1,
+.band h2 {
+  font: 400 clamp(50px, 7.6vw, 128px) / 0.9 var(--display);
+  letter-spacing: -0.01em;
 }
 .lead {
-  font: 400 clamp(25px, 2.35vw, 38px) / 1.26 var(--text);
-  letter-spacing: -0.012em;
+  margin: 26px 0 12px;
+  max-width: 17em;
+  font-size: clamp(23px, 2.2vw, 32px);
+  line-height: 1.25;
+  font-weight: 650;
   text-wrap: balance;
 }
-.stop .lead {
-  margin: 30px 0 16px;
-  max-width: 17em;
-}
 .body {
-  max-width: 31em;
+  max-width: 30em;
 }
-.cap {
-  color: var(--dust);
+.note {
+  max-width: 32em;
   font-size: 15px;
   line-height: 22px;
-}
-.stop .cap {
-  max-width: 34em;
-}
-.shot {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  outline: 1px solid rgb(247 237 226 / 0.14);
-  outline-offset: -1px;
-  overflow: hidden;
-}
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.price {
-  font: 700 clamp(46px, 4.4vw, 70px) / 1 var(--text);
-  letter-spacing: -0.03em;
-  color: var(--planet);
-  margin: 36px 0 0;
-  width: fit-content;
-}
-.price span {
-  font: 400 18px/28px var(--text);
-  letter-spacing: 0;
-  color: var(--bone);
 }
 .acts {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 32px;
-  margin: 28px 0 24px;
+  gap: 16px 30px;
+  margin: 30px 0 24px;
 }
 .acts a:not(.btn) {
   padding: 8px 0;
 }
-.at-iospec,
-.at-musimo {
-  align-items: center;
-  gap: 40px 7vw;
-}
-.at-iospec {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-}
-.at-iospec .w-stop {
-  width: min(54vw, 92svh);
-  left: 82%;
-  top: 50%;
-}
-.at-musimo {
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-}
-.at-musimo .shot {
-  order: -1;
-}
-.at-musimo .w-stop {
-  width: min(33vw, 54svh);
-  left: 27%;
-  top: 49%;
-}
-.at-desknotes .words {
-  width: 56%;
-}
-.at-desknotes .shot {
-  margin: 48px 0 0 30%;
-  width: 70%;
-}
-.at-desknotes .w-stop {
-  width: min(38vw, 66svh);
-  left: 80%;
-  top: 32%;
-}
-.at-kungfu-kanban .words {
-  margin-left: 46%;
-}
-.at-kungfu-kanban .shot {
-  margin-top: 56px;
-  width: 80%;
-}
-.at-kungfu-kanban .w-stop {
-  width: min(25vw, 42svh);
-  left: 23%;
-  top: 34%;
-}
 
-/* Longer names and wide screenshots, sized so each stop fits on one screen. */
-@media (min-width: 861px) {
-  .at-musimo h2 {
-    font-size: min(7.4vw, 16svh, 126px);
-  }
-  .at-desknotes h2 {
-    font-size: min(8.2vw, 14.5svh, 140px);
-  }
-  .at-kungfu-kanban h2 {
-    font-size: min(7.6vw, 13.5svh, 132px);
-  }
-  .at-desknotes .shot {
-    width: 62%;
-    margin: 36px 0 0 38%;
-  }
-  .at-kungfu-kanban .shot {
-    width: 72%;
-    margin-top: 40px;
-  }
-}
-
-/* App pages */
-.app-hero h1 {
-  font-size: min(12.4vw, 32svh, 216px);
-}
-.app-hero .under {
-  margin-top: 38px;
-}
-.app-hero .acts {
-  margin: 0;
-  flex: none;
-}
-.app-hero .lead {
-  max-width: 19em;
-  line-height: 1.26;
-  font-size: clamp(25px, 2.35vw, 38px);
-}
-.on-kungfu-kanban h1 {
-  font-size: min(9.4vw, 28svh, 164px);
-}
-.w-app {
-  width: min(74vw, 96svh);
-  left: 70%;
-  top: 45%;
-}
-.on-musimo .w-app {
-  width: min(30vw, 50svh);
-  left: 62%;
-  top: 40%;
-}
-.on-kungfu-kanban .w-app {
-  width: min(34vw, 52svh);
-  left: 66%;
-  top: 38%;
-}
-.show {
+/* The price is a ticket stub: a notch bitten out of each end, a dashed line to tear along.
+   The notches are dots in the color of whatever is behind the ticket. */
+.ticket {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  gap: 40px 5vw;
-  align-items: end;
-  padding: 9vw var(--gutter);
-}
-.show-iospec {
-  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  display: inline-flex;
   align-items: center;
+  margin-top: 30px;
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
 }
-.show-kungfu-kanban {
-  grid-template-columns: minmax(0, 1fr);
-}
-.show-kungfu-kanban .big {
-  max-width: 24em;
-}
-.big {
-  font-size: clamp(21px, 1.9vw, 30px);
-  line-height: 1.45;
-}
-.features,
-.get {
-  padding: 6vw var(--gutter);
-}
-.features h2,
-.get h2 {
-  font: 400 clamp(36px, 4.8vw, 80px) / 1 var(--display);
-  letter-spacing: -0.02em;
-}
-dl,
-dd {
-  margin: 0;
-}
-.features dl {
-  margin-top: 48px;
-}
-.features dl div {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 8px 5vw;
-  align-items: baseline;
-  padding: 30px 0;
-  border-top: 1px solid rgb(196 179 174 / 0.32);
-}
-.features dt {
-  font: 400 clamp(24px, 2.3vw, 38px) / 1.15 var(--display);
-  letter-spacing: -0.015em;
-}
-.features dd {
-  font-size: 20px;
-  line-height: 31px;
-  max-width: 32em;
-}
-.get {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 5vw;
-  align-items: center;
-  background: var(--night-raised);
-  padding-block: 72px;
-}
-.get .price {
-  margin: 0;
-}
-.get dl div {
-  display: grid;
-  grid-template-columns: 7em minmax(0, 1fr);
-  gap: 4px 20px;
-  padding: 14px 0;
-  border-top: 1px solid rgb(196 179 174 / 0.32);
-}
-.get dl div:first-child {
-  border: 0;
-}
-.get dt {
-  color: var(--dust);
-}
-.next {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 82svh;
-  padding: 80px var(--gutter);
-  overflow: clip;
-  color: var(--bone);
-  text-decoration: none;
-}
-.next span {
-  font-size: 21px;
-  font-weight: 400;
-}
-.next strong {
-  font: 400 clamp(46px, 9.4vw, 162px) / 1 var(--display);
-  letter-spacing: -0.025em;
-  width: fit-content;
-  text-decoration: underline transparent;
-  text-decoration-thickness: 0.035em;
-  text-underline-offset: 0.16em;
-  transition: text-decoration-color 0.3s;
-}
-.next:hover strong {
-  text-decoration-color: var(--sky);
-}
-.w-next {
-  width: min(46vw, 78svh);
-  left: 78%;
-  top: 52%;
-}
-.w-next[data-kind='record'],
-.w-next[data-kind='moons'] {
-  width: min(23vw, 40svh);
-  left: 76%;
-}
-
-/* Camp */
-.camp-stop {
-  position: relative;
-}
-.camp-stop h2 {
-  position: relative;
-  z-index: 1;
-  padding: 16svh var(--gutter) 0;
-  font: 400 clamp(34px, 6.4vw, 112px) / 1 var(--display);
-  letter-spacing: -0.025em;
-}
-.scene {
-  position: relative;
-  height: clamp(430px, 50vw, 860px);
-  margin-top: -4vw;
-  overflow: hidden;
-}
-.scene > * {
+.ticket::before,
+.ticket::after {
+  content: '';
   position: absolute;
+  top: 50%;
+  width: 22px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paint);
+  translate: 0 -50%;
 }
-.bands {
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.ticket::before {
+  left: -11px;
 }
-.land {
-  left: -2%;
-  bottom: -2px;
-  width: 104%;
-  max-width: none;
-  height: 60%;
+.ticket::after {
+  right: -11px;
 }
-.far {
-  bottom: 14%;
+.ticket b {
+  padding: 14px 20px 14px 30px;
+  font: 400 clamp(40px, 4.2vw, 60px) / 1 var(--display);
 }
-.mid {
-  bottom: 5%;
+.ticket span {
+  padding: 8px 30px 8px 18px;
+  border-left: 3px dashed var(--ink);
+  max-width: 11em;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 650;
 }
-.near {
-  height: 50%;
-}
-.rocket {
-  width: clamp(44px, 6vw, 104px);
-  left: 22%;
-  bottom: 28%;
-}
-.rocket svg {
+
+/* A screenshot sits a little crooked in a thick frame. */
+.shot {
   display: block;
+  border: 4px solid var(--pop);
+  border-radius: 16px;
+  box-shadow: 14px 14px 0 var(--pop);
+  overflow: hidden;
+  rotate: 1.2deg;
+  transition: rotate 0.3s;
 }
-/* Fine dark lines over the desert, so it matches the engraved planets. */
-.print {
-  inset: 0;
+.shot img {
+  width: 100%;
+}
+.shot.tall {
+  max-width: 400px;
+  justify-self: center;
+}
+/* Every other band swaps sides. */
+.band.flip .shot {
+  order: -1;
+  rotate: -1.2deg;
+}
+/* A very wide screenshot is too small in half the page, so it gets a full row under the words. */
+.band:has(.shot.wide) .words {
+  grid-column: 2;
+}
+.band .shot.wide {
+  grid-column: 1 / -1;
+  order: 1;
+  rotate: -0.6deg;
+}
+.band a.shot:hover {
+  rotate: 0deg;
+}
+
+/* Flat planets, one per app, half off the edge of its band. */
+.planet {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.p-ember {
+  width: min(40vw, 560px);
+  right: -9vw;
+  top: -12vw;
   background: repeating-linear-gradient(
-    177deg,
-    rgb(17 12 14 / 0.5) 0 1.5px,
-    transparent 1.5px 4.5px
+    -14deg,
+    var(--gold) 0 20px,
+    #f0603c 20px 34px,
+    var(--rose) 34px 58px,
+    #f0603c 58px 66px
   );
 }
-.camp {
-  width: clamp(400px, 62vw, 1100px);
-  right: max(2%, (100vw - 1700px) / 2);
-  bottom: 3%;
+.p-record {
+  width: min(46vw, 620px);
+  left: -10vw;
+  bottom: -16vw;
+  background:
+    radial-gradient(circle, var(--ink) 0 2.5%, var(--gold) 2.5% 17%, #0000 17%),
+    repeating-radial-gradient(circle, #1d1145 0 7px, #35185c 7px 10px);
 }
-.camp svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
+.p-layers {
+  width: min(38vw, 520px);
+  right: -8vw;
+  bottom: -13vw;
+  background: radial-gradient(
+    circle,
+    var(--cream) 0 12%,
+    var(--gold) 12% 28%,
+    var(--orange) 28% 45%,
+    var(--rose) 45% 63%,
+    var(--plum) 63% 82%,
+    var(--ink) 82%
+  );
 }
-.links {
+.p-moons {
+  width: min(24vw, 340px);
+  left: 4vw;
+  top: -7vw;
+  background:
+    radial-gradient(circle at 30% 38%, var(--orange) 0 9%, #0000 9.5%),
+    radial-gradient(circle at 66% 30%, var(--orange) 0 5%, #0000 5.5%),
+    radial-gradient(circle at 58% 68%, var(--orange) 0 12%, #0000 12.5%), var(--gold);
+}
+.p-moons::before,
+.p-moons::after {
+  content: '';
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cream);
+}
+.p-moons::before {
+  width: 16%;
+  left: 108%;
+  top: 62%;
+}
+.p-moons::after {
+  width: 9%;
+  left: 132%;
+  top: 96%;
+  background: var(--ink);
+}
+/* At the top of an app page, a planet that hangs from the top edge would sit under the
+   logo and the links and make them hard to read. These two move down out of the way. */
+.first .p-ember {
+  top: auto;
+  bottom: -14vw;
+}
+.first .p-moons {
+  top: clamp(150px, 15vw, 210px);
+}
+
+/* App page: what it does. Plain paper, so the long reading is easy. */
+.does {
+  padding: clamp(64px, 8vw, 130px) var(--gutter);
+}
+.does .big {
+  max-width: 25em;
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.3;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.does h2,
+.get h2 {
+  font: 400 clamp(38px, 4.6vw, 72px) / 1 var(--display);
+}
+.does h2 {
+  margin: clamp(56px, 7vw, 100px) 0 36px;
+}
+.feats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px;
+}
+.feats li {
+  padding: 26px 30px 30px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 10px 10px 0 var(--paint);
+}
+.feats h3 {
+  margin-bottom: 10px;
+  font: 400 clamp(24px, 2.2vw, 30px) / 1.15 var(--display);
+}
+
+/* App page: the price or "It's free", then the plain facts. */
+.get {
+  --paint: var(--night);
+  --on: var(--cream);
+  --edge: var(--rose);
+  --btn: var(--gold);
+  --btn-text: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 48px 6vw;
+  align-items: start;
+  padding: clamp(64px, 8vw, 130px) var(--gutter);
+  background: var(--paint);
+  color: var(--on);
+}
+.get .ticket {
+  margin-top: 26px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 2px 20px;
+  padding: 18px 0;
+  border-top: 3px dashed var(--plum);
+}
+.facts > div:last-child {
+  border-bottom: 3px dashed var(--plum);
+}
+.facts dt {
+  color: var(--gold);
+  font: 700 14px/28px var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.facts dd {
+  font-weight: 500;
+}
+
+/* App page: the way on to the next app, painted in that app's color. */
+.next {
   position: relative;
-  margin-top: -2px;
-  background: var(--night-raised);
+  display: block;
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
+  overflow: clip;
+  background: var(--paint);
+  color: var(--on);
+  text-decoration: none;
+}
+.next strong {
+  display: block;
+  font: 400 clamp(50px, 7.6vw, 128px) / 0.9 var(--display);
+  letter-spacing: -0.01em;
+  transition: translate 0.2s;
+}
+.next:hover strong {
+  translate: 14px 0;
+}
+/* Here every planet sits on the right, clear of the name. */
+.next .planet {
+  inset: 50% 5vw auto auto;
+  width: clamp(190px, 30vw, 400px);
+  translate: 0 -50%;
+}
+/* This one has moons out past its right edge, so it is smaller and further in. */
+.next .p-moons {
+  right: 9vw;
+  width: clamp(120px, 16vw, 220px);
+}
+
+.foot {
+  --mark-planet: var(--gold);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 32px;
-  padding: 30px var(--gutter) 44px;
+  gap: 12px 30px;
+  padding: 40px var(--gutter) 56px;
+  background: var(--night);
+  color: var(--cream);
 }
-.links .mark {
+.foot .brand {
   margin-right: auto;
 }
-.links a {
-  padding: 8px 0;
-}
-.links .cap {
+.foot p {
   flex-basis: 100%;
+  font-size: 15px;
 }
 
-/* Motion. Paused by the button, and off when the system asks for less of it. */
-.breath {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: breath 4.2s ease-in-out infinite alternate;
-}
-.hat {
-  animation: hat 4.2s ease-in-out infinite alternate;
-}
-.near-boot {
-  transform-box: fill-box;
-  transform-origin: 0 100%;
-  animation: boot 11s ease-in-out infinite;
-}
-.blink {
-  animation: blink 2.4s steps(1) infinite;
-}
-.zs path {
-  opacity: 0;
-  animation: zs 6.3s linear infinite;
-}
-.zs path:nth-child(2) {
-  animation-delay: 0.7s;
-}
-.zs path:nth-child(3) {
-  animation-delay: 1.4s;
-}
-@keyframes rise {
-  from {
-    transform: translateY(110%);
-  }
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes burn {
-  50% {
-    transform: scaleY(0.55);
-  }
-}
-@keyframes breath {
-  from {
-    transform: scaleY(0.985);
-  }
-  to {
-    transform: scaleY(1.03);
-  }
-}
-@keyframes hat {
-  to {
-    transform: translateY(-3px) rotate(-0.6deg);
-  }
-}
-@keyframes boot {
-  0%,
-  86%,
-  100% {
-    transform: rotate(0);
-  }
-  90% {
-    transform: rotate(-3deg);
-  }
-  94% {
-    transform: rotate(2deg);
-  }
-}
-@keyframes blink {
-  50% {
-    opacity: 0.15;
-  }
-}
-@keyframes zs {
-  0% {
-    opacity: 0;
-    transform: translate(-6px, 10px);
-  }
-  12%,
-  45% {
-    opacity: 1;
-  }
-  65%,
-  100% {
-    opacity: 0;
-    transform: translate(10px, -16px);
-  }
-}
-@keyframes arrive {
-  from {
-    transform: translateY(9vh) scale(0.94);
-  }
-  to {
-    transform: none;
-  }
-}
-/* Screenshots ease into place as they scroll in. They are always visible, only the position moves. */
-@supports (animation-timeline: view()) {
-  .shot {
-    animation: arrive linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 90%;
-  }
-}
-.still *,
-.still *::before {
-  animation-play-state: paused !important;
-}
-.still h1 b,
-.still .under,
-.still .shot {
-  animation: none;
-}
-.still .zs path {
-  opacity: 1;
-  animation: none;
-}
-
-/* Moving between pages: the app's name slides from one page to the next. */
+/* The app's name slides from its band on the home page to the top of its own page. */
 @view-transition {
   navigation: auto;
-}
-::view-transition-group(*) {
-  animation-duration: 0.55s;
-  animation-timing-function: var(--ease);
-}
-
-@media (min-width: 1100px) {
-  .rail {
-    display: block;
-  }
-}
-
-/* The links turn into a menu before they would crowd the logo. */
-@media (max-width: 1020px) {
-  .bar {
-    padding-block: 12px;
-    flex-wrap: wrap;
-  }
-  #menu {
-    display: block;
-  }
-  .bar nav {
-    display: none;
-    flex-basis: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    padding: 16px 0 12px;
-  }
-  .bar nav a {
-    font: 400 29px/50px var(--display);
-    letter-spacing: -0.02em;
-    padding: 2px 0;
-  }
-  .bar nav button {
-    margin-top: 18px;
-  }
-  #menu[aria-expanded='true'] + nav {
-    display: flex;
-  }
-  .bar:has([aria-expanded='true']) {
-    background: var(--night-deep);
-    min-height: 100svh;
-    align-content: flex-start;
-    transition: none;
-  }
-  .bar .mark {
-    font-size: min(25px, 6vw);
-  }
 }
 
 @media (max-width: 860px) {
@@ -848,168 +628,59 @@ dd {
     line-height: 27px;
   }
   .hero {
-    padding-bottom: 32px;
+    padding-top: 150px;
+    min-height: max(700px, 94svh);
   }
-  h1 {
-    font-size: min(19.4vw, 15svh);
+  .hero h1 {
+    font-size: min(20vw, 120px);
   }
-  h1 span {
-    display: block;
-    width: fit-content;
+  .sun {
+    width: min(74vw, 46svh);
+    right: 6vw;
   }
-  .app-hero h1 {
-    font-size: min(14.2vw, 15svh);
-  }
-  .on-iospec h1,
-  .on-musimo h1 {
-    font-size: min(18.6vw, 15svh);
-  }
-  .on-kungfu-kanban h1 {
-    font-size: min(18.6vw, 13svh);
-    width: min-content;
-  }
-  .under {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .under p {
-    font-size: 19px;
-    line-height: 28px;
-  }
-  .w-giant,
-  .w-app {
-    width: 125vw;
-    left: 78%;
-    top: 36%;
-  }
-  .on-musimo .w-app {
-    width: 38vw;
-    left: 52%;
-    top: 34%;
-  }
-  .on-kungfu-kanban .w-app {
-    width: 42vw;
-    left: 54%;
-    top: 28%;
-  }
-  .on-desknotes .w-app {
-    width: 96vw;
-    left: 62%;
-    top: 36%;
-  }
-  .w-moon {
-    left: 14%;
-    top: 17%;
-  }
-  .stop {
-    min-height: 0;
-    padding: 88px var(--gutter);
-  }
-  .stop h2 {
-    font-size: min(13.8vw, 100px);
-  }
-  .stop .shot {
-    width: 100%;
-    margin: 32px 0 0;
-  }
-  .at-iospec,
-  .at-musimo {
+  .band,
+  .get {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
   }
-  .at-iospec .shot {
-    max-width: 440px;
+  .band.first {
+    padding-top: 190px;
   }
-  .at-musimo .shot {
+  /* On a phone this planet would sit right behind the tag, so it shrinks to a small moon
+     beside the app's name. */
+  .first .p-moons {
+    left: auto;
+    right: 64px;
+    top: 214px;
+    width: 60px;
+  }
+  .band.flip .shot,
+  .band .shot.wide {
     order: 0;
   }
-  .price span {
-    display: block;
+  .band:has(.shot.wide) .words {
+    grid-column: 1;
   }
-  .at-iospec .w-stop {
-    width: 120vw;
-    left: 95%;
-    top: 76%;
+  .shot.tall {
+    justify-self: start;
   }
-  .at-musimo {
-    padding-top: 62vw;
+  /* Stacked, a planet ends up behind the words, so it steps back. */
+  .planet {
+    opacity: 0.55;
   }
-  .at-musimo .w-stop {
-    width: 33vw;
-    left: 50%;
-    top: 31vw;
+  .ticket span {
+    max-width: 9em;
   }
-  .at-desknotes {
-    padding-top: 78vw;
-  }
-  .at-desknotes .words {
-    width: 100%;
-  }
-  .at-desknotes .w-stop {
-    width: 62vw;
-    left: 58%;
-    top: 36vw;
-  }
-  .at-kungfu-kanban {
-    padding-top: 66vw;
-  }
-  .at-kungfu-kanban .words {
-    margin-left: 0;
-  }
-  .at-kungfu-kanban .w-stop {
-    width: 32vw;
-    left: 48%;
-    top: 32vw;
-  }
-  .show,
-  .get,
-  .features dl div {
+  .feats {
     grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
-  .show {
-    padding-block: 64px;
+  .next .planet {
+    right: -80px;
+    width: 150px;
   }
-  .show-iospec .shot {
-    max-width: 440px;
-  }
-  .features {
-    padding-block: 48px;
-  }
-  .features dd {
-    font-size: 18px;
-    line-height: 28px;
-  }
-  .get {
-    padding-block: 56px;
-  }
-  .next {
-    min-height: 60svh;
-    justify-content: flex-end;
-  }
-  .next strong {
-    font-size: 13.4vw;
-  }
-  .w-next {
-    width: 80vw;
-    left: 74%;
-    top: 42%;
-  }
-  .w-next[data-kind='record'],
-  .w-next[data-kind='moons'] {
-    width: 34vw;
-    left: 56%;
-    top: 34%;
-  }
-  .print {
-    background: repeating-linear-gradient(177deg, rgb(17 12 14 / 0.42) 0 1px, transparent 1px 3px);
-  }
-  .camp {
-    width: 112%;
-    right: -2%;
-  }
-  .rocket {
-    left: 58%;
-    bottom: 23%;
+  .next .p-moons {
+    right: 44px;
+    width: 90px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1020,7 +691,8 @@ dd {
     scroll-behavior: auto;
   }
   .btn,
-  .rail * {
+  .shot,
+  .next strong {
     transition: none;
   }
 }
